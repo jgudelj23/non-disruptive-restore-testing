@@ -1,0 +1,11 @@
+[Unit]
+Description=Sinkronizacija narudzbi svaki dan u 02:00
+
+[Timer]
+OnCalendar=*-*-* 02:00:00
+# Persistent=false je namjerno: s true bi se propusteni posao pokrenuo pri
+# podizanju vracene kopije i poslao podatke partneru.
+Persistent=false
+
+[Install]
+WantedBy=timers.target

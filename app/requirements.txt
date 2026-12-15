@@ -1,0 +1,9 @@
+fastapi
+uvicorn
+python-multipart
+itsdangerous
+ldap3
+psycopg[binary]
+reportlab
+smbprotocol
+httpx

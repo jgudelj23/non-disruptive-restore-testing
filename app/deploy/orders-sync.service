@@ -1,0 +1,9 @@
+[Unit]
+Description=Dnevna sinkronizacija narudzbi s partnerom
+
+[Service]
+Type=oneshot
+User=narudzbe
+EnvironmentFile=/etc/narudzbe/app.env
+WorkingDirectory=/opt/narudzbe
+ExecStart=/opt/narudzbe/venv/bin/python /opt/narudzbe/sync.py

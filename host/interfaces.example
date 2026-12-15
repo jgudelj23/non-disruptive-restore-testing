@@ -1,0 +1,31 @@
+# /etc/network/interfaces na Proxmox hostu – verzija za VirtualBox (NAT).
+# Provjeri ime kartice (ip -br link) – u VirtualBoxu je obično enp0s3.
+# Za VMware: ens33, a adresa i gateway su iz VMware NAT mreže (192.168.X.*).
+# Zatim: ifreload -a
+
+auto lo
+iface lo inet loopback
+
+# Upravljačko sučelje prema VirtualBox NAT-u (web sučelje preko port forwardinga)
+auto enp0s3
+iface enp0s3 inet static
+    address 10.0.2.15/24
+    gateway 10.0.2.2
+
+# PRODUKCIJA 10.10.10.0/24 – host je gateway (10.10.10.1) i NAT prema van
+auto vmbr0
+iface vmbr0 inet static
+    address 10.10.10.1/24
+    bridge-ports none
+    bridge-stp off
+    bridge-fd 0
+    post-up   echo 1 > /proc/sys/net/ipv4/ip_forward
+    post-up   iptables -t nat -A POSTROUTING -s 10.10.10.0/24 -o enp0s3 -j MASQUERADE
+    post-down iptables -t nat -D POSTROUTING -s 10.10.10.0/24 -o enp0s3 -j MASQUERADE
+
+# BUBBLE – bez porta i bez IP adrese na hostu: nema uplinka ni rute
+auto vmbr1
+iface vmbr1 inet manual
+    bridge-ports none
+    bridge-stp off
+    bridge-fd 0
